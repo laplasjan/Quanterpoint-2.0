@@ -3,6 +3,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 import math
 import csv
+import gzip
 import json
 import re
 import sys
@@ -18,7 +19,12 @@ def check(ok, text):
 
 
 def read_table(root, table):
-    with (root / (table+'.csv')).open(encoding='utf-8', newline='') as stream:
+    path = root / (table + '.csv')
+    opener = open
+    if not path.exists() and table == 'trials':
+        path = path.with_suffix('.csv.gz')
+        opener = gzip.open
+    with opener(path, 'rt', encoding='utf-8', newline='') as stream:
         yield from csv.DictReader(stream)
 
 

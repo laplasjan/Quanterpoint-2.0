@@ -44,7 +44,7 @@ The simulated readout uses an explicit four-dimensional density matrix in basis 
 | conditional_scores.csv | Four calibrated slot scores in AB order by mapping, context and intervention. 26 × 48 rows. |
 | summary.csv | Expected response intercept and slope, exact RMSE, sampled raw and clipped RMSE, maximum absolute difference between empirical and analytical mean across levels |
 | by_level.csv | 234 rows for the matrix sampler. Exact mean and phrase SD, sample mean and its standard error, and empirical 2.5/97.5 percentiles. |
-| trials.csv | 280,800 rows. Join on c, method and rep to compare paired readouts. target contains the effective C. oracle is mean bit parity. audio is an unclipped estimate. |
+| trials.csv.gz (plain trials.csv on rerun) | 280,800 rows. Join on c, method and rep to compare paired readouts. target contains the effective C. oracle is mean bit parity. audio is an unclipped estimate. |
 | contrasts.csv | Difference in simulated MSE from the clean full mixed readout. Standard errors use the 400 paired blocks, each averaged across the nine targets. |
 | reflections.csv | 37 delays × 2 gains × 3 readouts. Exact response intercept, slope and grid RMSE. |
 | checks/ | Complete dry render for replicate 0 at C = −1, 0.5 and 1, in that order for opposite, middle and together. |

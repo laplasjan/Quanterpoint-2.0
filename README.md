@@ -48,6 +48,8 @@ Estimation assumes signed 16-bit mono PCM, 24 kHz, complete half-second slots, t
 
 ## Reproduce the study
 
+The complete set of 280,800 estimates is stored in [trials.csv.gz](results/trials.csv.gz). The verifier reads the compressed file directly. To load it in pandas use `pd.read_csv("results/trials.csv.gz")`. A fresh run writes plain CSV to reproduction/.
+
 ~~~sh
 python verify.py
 python reproduce.py

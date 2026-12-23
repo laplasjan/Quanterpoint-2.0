@@ -41,6 +41,8 @@ Bez flagi `--concert` otrzymasz krótsze, rozdzielone dźwięki w mono. Flaga do
 .\.venv\Scripts\python.exe reproduce.py
 ~~~
 
+W repozytorium tabela 280 800 ocen jest zapisana bezstratnie w pliku results/trials.csv.gz. Skrypt weryfikacyjny odczytuje ją bez rozpakowywania.
+
 Program uruchamia testy, generuje wyniki w katalogu reproduction i porównuje je z results. Pełny opis znajduje się w docs/METHOD.md. Własne nagranie można zbadać poleceniem
 
 ~~~powershell
