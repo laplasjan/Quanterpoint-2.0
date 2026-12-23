@@ -1,0 +1,127 @@
+[
+  [
+    "q1",
+    "Eduardo Reck Miranda and Peter Thomas and Paulo Vitor Itaboraí",
+    "E. R. Miranda, P. Thomas and P. V. Itaboraí",
+    "Q1Synth: A Quantum Computer Musical Instrument",
+    "Applied Sciences",
+    "13",
+    "2386",
+    "2023",
+    "10.3390/app13042386",
+    "4"
+  ],
+  [
+    "guitar",
+    "Bob Coecke",
+    "B. Coecke",
+    "A Quantum Guitar",
+    "The European Physical Journal Special Topics",
+    "235",
+    "10213–10224",
+    "2026",
+    "10.1140/epjs/s11734-026-02616-0"
+  ],
+  [
+    "bell",
+    "Rakhat-Bi Abdyssagin and Bob Coecke",
+    "R.-B. Abdyssagin and B. Coecke",
+    "Quantum concept music from categorical quantum mechanics: musical incarnation of entanglement",
+    "The European Physical Journal Special Topics",
+    "235",
+    "10153–10169",
+    "2026",
+    "10.1140/epjs/s11734-026-02615-1"
+  ],
+  [
+    "carney",
+    "Mark Carney",
+    "M. Carney",
+    "Qubit Instrumentation of Entanglement",
+    "arXiv preprint 2509.18340",
+    "",
+    "",
+    "2025",
+    "10.48550/arXiv.2509.18340"
+  ],
+  [
+    "tudoce",
+    "Juliette Tudoce and Marcin Płodzień and Maciej Lewenstein and Reiko Yamada",
+    "J. Tudoce, M. Płodzień, M. Lewenstein and R. Yamada",
+    "Sonification of entanglement dynamics in many-qubit systems",
+    "The European Physical Journal Special Topics",
+    "235",
+    "10251–10262",
+    "2026",
+    "10.1140/epjs/s11734-026-02592-5"
+  ],
+  [
+    "legacy",
+    "{Quanterpoint team}",
+    "Quanterpoint team",
+    "Quanterpoint",
+    "HackYeah 2023 project, source archive dated 11 May 2024. Git archive identifier 15da9ddda68011287cb99d2bc6ca86374a7c2473",
+    "",
+    "",
+    "2024",
+    ""
+  ],
+  [
+    "nc",
+    "Michael A. Nielsen and Isaac L. Chuang",
+    "M. A. Nielsen and I. L. Chuang",
+    "Quantum Computation and Quantum Information",
+    "10th anniversary ed., Cambridge University Press",
+    "",
+    "",
+    "2010",
+    "10.1017/CBO9780511976667"
+  ],
+  [
+    "smith",
+    "Smith, III, Julius O.",
+    "J. O. Smith III",
+    "Physical Audio Signal Processing",
+    "Stanford CCRMA, online book, section “The Stiff String”. Accessed 23 December 2026",
+    "",
+    "",
+    "",
+    "https://www.dsprelated.com/freebooks/pasp/Stiff_String.html"
+  ],
+  [
+    "modal",
+    "Oleksii Vodka and Mariia Shapovalova and Vitalii Ovcharenko and Olena Avdieieva",
+    "O. Vodka, M. Shapovalova, V. Ovcharenko and O. Avdieieva",
+    "Modeling Bass Guitar String Vibration with Frequency- and Fret-Dependent Damping for Real-Time Sound Generation",
+    "Vibration",
+    "9",
+    "46",
+    "2026",
+    "10.3390/vibration9030046",
+    "3"
+  ],
+  [
+    "ridge",
+    "Arthur E. Hoerl and Robert W. Kennard",
+    "A. E. Hoerl and R. W. Kennard",
+    "Ridge Regression: Biased Estimation for Nonorthogonal Problems",
+    "Technometrics",
+    "12",
+    "55–67",
+    "1970",
+    "10.1080/00401706.1970.10488634",
+    "1"
+  ],
+  [
+    "ellis",
+    "Daniel P. W. Ellis",
+    "D. P. W. Ellis",
+    "Beat Tracking by Dynamic Programming",
+    "Journal of New Music Research",
+    "36",
+    "51–60",
+    "2007",
+    "10.1080/09298210701653344",
+    "1"
+  ]
+]

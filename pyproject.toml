@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quanterpoint"
+version = "2.0.0"
+description = "Reproducible two-voice sonification and an audio-domain coupling benchmark"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24,<3"]
+
+[project.scripts]
+quanterpoint = "quanterpoint.__main__:main"
+
+[tool.setuptools]
+packages = ["quanterpoint"]

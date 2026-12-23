@@ -1,0 +1,6 @@
+# Preserve checksummed research artifacts on every platform.
+* -text
+*.wav binary
+*.png binary
+*.pdf binary
+*.mid binary

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quanterpoint 2.0 · Duet</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#13151e;color:#f6eee0;font:15px/1.5 system-ui,sans-serif;--a:#f7b583;--b:#86dfca;--muted:#b0b4c6;--line:#393946}main{max-width:1100px;margin:auto;padding:28px 42px 32px}
+header,.row,.foot,.top,.transport,.actions{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:18px}h1,h2,p{margin:0}h1{font:normal clamp(32px,5vw,47px)/1.1 Georgia,serif;letter-spacing:-1.6px}
+h1 i{font-size:.49em;letter-spacing:0;color:var(--a)}.mark{display:flex;align-items:center;gap:15px}
+.meta,button,output,small,.count,.note{font:13px/1.4 'Cascadia Mono',Consolas,monospace}.meta{letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);font-size:11px}
+small,.dim,.foot{color:var(--muted)}.transport{margin:22px 0}.actions{gap:7px;justify-content:flex-start}
+button{color:#f6eee0;border:1px solid #494958;background:#20212d;cursor:pointer;border-radius:7px;min-height:40px;padding:8px 14px;transition:background .12s}
+button:hover:enabled,button:focus-visible,button.current{background:#383849;border-color:var(--a)}button:disabled{opacity:.42;cursor:default}
+.primary,.primary:hover:enabled{color:#132126;background:var(--b);font-weight:bold;border-color:var(--b);min-width:132px}
+.primary.on{background:var(--a);border-color:var(--a)}
+.stage{background:linear-gradient(140deg,#1f222f,#1c1c29);border:1px solid var(--line);border-radius:14px;padding:19px 22px 12px}
+.a{color:var(--a)}.b{color:var(--b)}.bullet{font-size:18px;vertical-align:-1px;margin-right:5px}
+canvas{display:block;width:100%;height:207px;margin:6px 0}.top .note{display:flex;gap:20px}.top .meta{letter-spacing:1px}.stats{display:grid;grid-template-columns:repeat(3,1fr);padding-top:12px;border-top:1px solid #3c3e4b;text-align:center;margin:0 6px}
+.stats output{font-size:22px}.stats section+section{border-left:1px solid var(--line)}.stats .meta{font-size:10px}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:23px 0 25px}
+label,h2{font:normal 22px Georgia,serif}output{color:var(--b);font-size:16px}
+input[type=range]{cursor:pointer;width:100%;height:24px;margin:12px 0 6px;accent-color:var(--b)}#phase{accent-color:var(--a)}
+.keys{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;padding:12px 0 17px}
+.keys button{display:flex;justify-content:space-between;align-items:center;font-size:17px;border-bottom:3px solid #56556b;padding:12px}
+.keys button.active{border-color:var(--a);background:#493334}.keys button small{color:var(--a)}
+.foot{border-top:1px solid var(--line);padding-top:16px;font-size:13px}.foot p{max-width:580px}.foot a{color:var(--b)}
+#status{min-height:20px}#legend{margin-top:7px}b{font-weight:550}#n{font-variant-numeric:tabular-nums}summary{cursor:pointer;color:var(--b)}details{margin-top:15px;color:var(--muted);font-size:14px}details p{max-width:800px;margin:8px 0}
+@media(max-width:730px){main{padding:18px 15px}.panel{grid-template-columns:1fr;gap:20px}.keys{grid-template-columns:repeat(4,1fr)}.stage{padding:13px 10px}.stats{margin:0}.stats .meta{letter-spacing:.1px;font-size:9px}.stats output{font-size:18px}.top .meta{font-size:9px}.actions{gap:5px}button{padding:8px 10px}.transport{margin:16px 0}.meta{letter-spacing:.8px}.stage canvas{height:170px}.primary{min-width:118px}header{gap:7px}.mark svg{width:37px}.top .note{gap:12px}}
+</style></head>
+<body><main>
+<header><div class="mark"><svg width="51" height="43" viewBox="0 0 52 43" fill="none" stroke-width="2.4" aria-hidden="true"><path stroke="#f7b583" d="M1 22Q12 -14 26 22T51 22"/><path stroke="#86dfca" d="M1 22Q12 58 26 22T51 22"/><circle cx="26" cy="22" r="3" fill="#f6eee0"/></svg><h1>Quanterpoint <i>2.0</i></h1></div><div class="meta">Duet na dwie struny &nbsp; / &nbsp; symulacja</div></header>
+<div class="transport"><div class="actions"><button id="go" class="primary">▶ Graj w pętli</button><button id="one">Jeden krok</button><button id="clear" disabled>Wyczyść</button></div><span class="count"><span class="dim">120 BPM &nbsp; / &nbsp; </span><span id="n">0</span> kroków</span></div>
+<div class="stage">
+<div class="top"><div class="note"><span class="a"><span class="bullet">●</span>Bas A</span><span class="b"><span class="bullet">●</span>Góra B</span></div><div class="meta" id="status" role="status">Zagraj pierwszy dźwięk</div></div>
+<canvas id="roll" role="img" aria-label="Wysokość i czas trwania nut obu głosów w ostatnich szesnastu krokach"></canvas>
+<div class="stats">
+<section><div class="meta">Korelacja C</div><output id="coupling"></output></section>
+<section><div class="meta">Szansa na oktawę</div><output id="chance" class="a"></output></section>
+<section><div class="meta">Oktawy w zapisie</div><output id="observed">—</output></section>
+</div></div>
+<div class="panel">
+<section><div class="row"><label for="phase">Faza względna φ</label><output class="a" id="angle"></output></div><input id="phase" type="range" min="0" max="180" value="60">
+<div class="row"><small>0° · zgodnie</small><small>90°</small><small>180° · przeciwnie</small></div></section>
+<section><div class="row"><label for="visibility">Widoczność v</label><output id="strength"></output></div><input id="visibility" type="range" min="0" max="100" value="100">
+<div class="row"><small>0 · niezależnie</small><small>1 · pełna koherencja</small></div></section></div>
+<div class="row"><h2>Improwizuj</h2><small>Wybierz podstawę kolejnego kroku klawiszem 1–8.</small></div>
+<div class="keys" id="keys"></div>
+<div class="foot"><p>W czasie gry zmieniaj fazę. Słuchaj, kiedy głosy uderzają razem, a kiedy jeden odpowiada drugiemu. Po zatrzymaniu możesz zapisać wykonanie.</p><div class="actions"><button id="wav" disabled>↓ WAV</button><button id="json" disabled>↓ Partytura JSON</button></div></div>
+<details><summary>Jak powstaje duet?</summary>
+<p>Każdy krok odpowiada nowej parze kubitów mierzonej w bazie X. Tu używamy klasycznego próbkowania z dokładnego rozkładu modelu. Pierwszy bit wybiera wariant basu, drugi wariant wyższego głosu. Wariant 1 jest wyższy, późniejszy, krótszy, jaśniejszy i mocniejszy. Gdy bity się zgadzają, struny dzieli oktawa.</p>
+<p>Przy v = 1 ustaw kolejno 0°, 90° i 180°. Oczekiwane udziały oktaw wynoszą 100%, 50% i 0%. Licznik zlicza całą zapisaną sesję. Użyj przycisku Wyczyść przed następną próbą. Spacja uruchamia pętlę lub zatrzymuje grę. Podczas gry naciśnięcie 1–8 zmieni najbliższy niezaplanowany krok. Po zatrzymaniu klawisze grają od razu.</p>
+<p>Zapis WAV ma 24 kHz. W eksporcie oraz w odtwarzaniu partytury w Pythonie każdy krok trwa pół sekundy, niezależnie od przerw między ręcznymi naciśnięciami. Możesz zapisać do 2048 kroków. Poza przeglądarkę nie są wysyłane żadne dane.</p></details>
+</main><script>
+"use strict";
+const $=id=>document.getElementById(id), SR=24000,F=12000, rows=[], cache=new Map();
+const cells=[[0,7],[7,3],[3,7],[5,5],[0,3],[10,5],[7,5],[5,2],[-2,5],[3,4],[5,7],[0,10],[7,3],[3,2],[5,2],[0,7]];
+const names=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'], roots=[45,48,50,53,55,57,60,62];
+const nameOf=m=>names[m%12]+(Math.floor(m/12)-1);
+let context, timer=null, next=0,pending=null, equal=0,busy=false;
+function settings(){const phi=+$('phase').value*Math.PI/180, visibility=+$('visibility').value/100;return {phi,visibility,c:visibility*Math.cos(phi)}}
+function change(){
+ const {visibility,c}=settings();
+ $('angle').value=$('phase').value+'°';$('strength').value=visibility.toFixed(2);
+ $('coupling').value=(Math.abs(c)<1e-10?0:c).toFixed(2);
+ $('chance').value=(50*(1+c)).toFixed(1)+'%';
+}
+function pluck(m,b,v){
+ let key=m+'_'+b+'_'+v;
+ if(cache.has(key)) return cache.get(key);
+ const n=Math.round(F*(.85-.23*b)), p=.30-.21*b, r=v ? .14 : .18, y=new Float64Array(n),f0=440*2**((m-69)/12);
+ for(let j=1;j<=32;j++){
+  const freq=f0*j*Math.sqrt((1+.000085*j*j)/1.000085);
+  if(freq>=.45*SR) break;
+  const a=Math.sin(Math.PI*j*p)*Math.sin(Math.PI*j*r)/j**1.55,d=2.35+.22*j+.016*j*j;
+  const ang=2*Math.PI*freq/SR, decay=Math.exp(-d/SR);
+  const c=Math.cos(ang)*decay,s=Math.sin(ang)*decay;
+  let re=a,im=0;
+  for(let i=0;i<n;i++){y[i]+=re;let t=re*c-im*s;im=re*s+im*c;re=t}
+ }
+ const fade=Math.min(Math.round(SR*.052),Math.floor(n/3));let max=1e-12;
+ for(let i=0;i<n;i++){
+   y[i]*=1-Math.exp(-i/(SR*.0015));
+   if(i>=n-fade)y[i]*=Math.cos((i-n+fade)*Math.PI*.5/(fade-1))**2;
+   max=Math.max(max,Math.abs(y[i]));
+ }
+ for(let i=0;i<n;i++) y[i]*=(.62+.32*b)*.5/max;
+ cache.set(key,y);return y;
+}
+function render(row){
+ const x=new Float32Array(F);
+ for(let v=0;v<2;v++){const b=v?row.outcome&1:row.outcome>>1;
+ const y=pluck(row.root+12*v+row.step*b,b,v), start=Math.round(F*(.03+.21*b));
+ for(let j=0;j<y.length;j++) x[j+start]+=y[j]}
+ return x
+}
+function draw(){
+ const canvas=$('roll'), w=canvas.clientWidth,h=canvas.clientHeight, dpr=window.devicePixelRatio || 1;
+ canvas.width=w*dpr;canvas.height=h*dpr; const g=canvas.getContext('2d');g.scale(dpr,dpr);
+ const left=34,dx=(w-left)/16, y=m=>h-13-(m-42)/45*(h-23);
+ g.font='11px monospace';g.fillStyle='#b0b4c6';g.textAlign='left';
+ for(const m of [45,57,69,81]){g.fillText(nameOf(m),1,y(m)+3);g.fillStyle='#383949';g.fillRect(left,y(m),w-left,1);g.fillStyle='#b0b4c6'}
+ for(let i=0;i<16;i++){g.fillStyle=i%4?'#292b39':'#414250';g.fillRect(left+dx*i,4,1,h-8)}
+ if(!rows.length){
+  g.textAlign='center';g.fillStyle='#cdd1de';g.font='italic 17px Georgia';g.fillText('Dwie struny, jeden gest',left+(w-left)/2,h/2);
+ }
+ let recent=rows.slice(-16);
+ for(let v=0;v<2;v++){g.fillStyle=v?'#86dfca':'#f7b583';
+ recent.forEach((r,i)=>{
+  const bit=v?r.outcome&1:r.outcome>>1, m=r.root+12*v+bit*r.step;
+  const start=left+dx*(i+.03+.21*bit), span=dx*(.85-.23*bit);
+  g.globalAlpha=i===recent.length-1?1:.8;
+  g.beginPath();g.roundRect(start,y(m)-3,span,bit?8:6,3);g.fill()
+ })}g.globalAlpha=1;
+}
+function state(){
+ let running=timer!==null;
+ $('go').textContent=running?'■ Zatrzymaj':'▶ Graj w pętli';$('go').classList.toggle('on',running);
+ $('one').disabled=running;$('n').textContent=rows.length;
+ for(let id of ['clear','json','wav']) $(id).disabled=running||!rows.length;
+ $('observed').value=rows.length?(100*equal/rows.length).toFixed(1)+'%':'—';draw();
+}
+async function wake(){
+ if(!context)context=new AudioContext();
+ if(context.state!=='running')await context.resume()
+}
+function strike(when){
+ if(rows.length>=2048){stop();$('status').textContent='Zapisz sesję i wyczyść zapis';return}
+ const {c,phi,visibility}=settings();
+ let k=rows.length,a=Math.random()<.5?0:1,b=Math.random()<(1+c)/2?a:1-a;
+ let [off,step]=cells[k%16],root=pending===null?50+off:pending;
+ pending=null;
+ const row={index:k,root,step,outcome:2*a+b,phi,visibility,method:'matched'};
+ let buf=context.createBuffer(1,F,SR);buf.copyToChannel(render(row),0);
+ let source=context.createBufferSource();source.buffer=buf;source.connect(context.destination);
+ source.start(Math.max(when,context.currentTime));
+ rows.push(row);equal+=+(a===b);
+ $('status').textContent='AB '+a+b+'  /  '+nameOf(root+a*step)+'  +  '+nameOf(root+12+b*step);
+ state()
+}
+function stop(){if(timer!==null)clearInterval(timer);timer=null;pending=null;state()}
+async function toggle(){
+ if(timer!==null){stop();return}
+ if(busy)return;busy=true;
+ try{await wake();next=context.currentTime+.04;timer=setInterval(()=>{
+  if(context.currentTime>next+.12)next=context.currentTime+.02;
+  if(context.currentTime+.055>=next){strike(next);next+=.5}
+ },20);state()}finally{busy=false}
+}
+function save(blob,ext){const url=URL.createObjectURL(blob), a=document.createElement('a');a.href=url;a.download='Quanterpoint_session.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+function wav(){
+ const n=rows.length*F,buf=new ArrayBuffer(44+2*n),d=new DataView(buf);
+ const text=(o,s)=>[...s].forEach((ch,i)=>d.setUint8(i+o,ch.charCodeAt(0)));
+ const i32=(o,x)=>d.setUint32(o,x,true),i16=(o,x)=>d.setInt16(o,x,true);
+ text(0,'RIFF');i32(4,36+2*n);text(8,'WAVEfmt ');i32(16,16);i16(20,1);i16(22,1);
+ i32(24,SR);i32(28,SR*2);i16(32,2);i16(34,16);text(36,'data');i32(40,2*n);
+ let off=44;for(let r of rows)for(let y of render(r)){i16(off,Math.round(y*32767));off+=2}
+ save(new Blob([buf],{type:'audio/wav'}),'wav')
+}
+for(let [i,m] of roots.entries()){
+ const btn=document.createElement('button');btn.innerHTML='<small>'+(i+1)+'</small>'+nameOf(m);
+ btn.onclick=async()=>{await wake();pending=m;btn.classList.add('active');setTimeout(()=>btn.classList.remove('active'),200);if(timer===null)strike(context.currentTime)};
+ $('keys').appendChild(btn);
+}
+$('go').onclick=toggle;
+$('one').onclick=async()=>{await wake();if(timer===null)strike(context.currentTime)};
+$('phase').oninput=$('visibility').oninput=change;
+$('clear').onclick=()=>{rows.length=0;equal=0;pending=null;$('status').textContent='Zagraj pierwszy dźwięk';state()};
+$('json').onclick=()=>save(new Blob([JSON.stringify({version:'2.0',mapping:'full',bpm:120,rows},null,2)],{type:'application/json'}),'json');
+$('wav').onclick=wav;
+window.addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}
+ if(/^[1-8]$/.test(e.key))$('keys').children[+e.key-1].click()});
+window.addEventListener('resize',draw);change();state();
+</script></body></html>

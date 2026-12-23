@@ -1,0 +1,730 @@
+{
+  "version": "2.0",
+  "seed": 2023,
+  "form": "arc",
+  "bpm": 100,
+  "mapping": "full",
+  "concert": true,
+  "rows": [
+    {
+      "index": 0,
+      "root": 50,
+      "step": 7,
+      "outcome": 0,
+      "phi": 0.0,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 1,
+      "root": 57,
+      "step": 3,
+      "outcome": 0,
+      "phi": 0.004965540064123123,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 2,
+      "root": 53,
+      "step": 7,
+      "outcome": 0,
+      "phi": 0.019830766513449127,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 3,
+      "root": 55,
+      "step": 5,
+      "outcome": 0,
+      "phi": 0.044501696600199134,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 4,
+      "root": 50,
+      "step": 3,
+      "outcome": 3,
+      "phi": 0.07882235276105073,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 5,
+      "root": 60,
+      "step": 5,
+      "outcome": 3,
+      "phi": 0.12257574875751227,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 6,
+      "root": 57,
+      "step": 5,
+      "outcome": 3,
+      "phi": 0.17548526153278662,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 7,
+      "root": 55,
+      "step": 2,
+      "outcome": 3,
+      "phi": 0.23721638011180046,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 8,
+      "root": 48,
+      "step": 5,
+      "outcome": 3,
+      "phi": 0.3073788204872916,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 9,
+      "root": 53,
+      "step": 4,
+      "outcome": 0,
+      "phi": 0.38552899312096234,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 10,
+      "root": 55,
+      "step": 7,
+      "outcome": 2,
+      "phi": 0.47117280745936413,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 11,
+      "root": 50,
+      "step": 10,
+      "outcome": 3,
+      "phi": 0.5637687957334585,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 12,
+      "root": 57,
+      "step": 3,
+      "outcome": 0,
+      "phi": 0.6627315362921902,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 13,
+      "root": 53,
+      "step": 2,
+      "outcome": 3,
+      "phi": 0.7674353548266528,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 14,
+      "root": 55,
+      "step": 2,
+      "outcome": 0,
+      "phi": 0.8772182800845195,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 15,
+      "root": 50,
+      "step": 7,
+      "outcome": 3,
+      "phi": 0.991386229065435,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 16,
+      "root": 50,
+      "step": 7,
+      "outcome": 2,
+      "phi": 1.1092173952372175,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 17,
+      "root": 57,
+      "step": 3,
+      "outcome": 1,
+      "phi": 1.2299668120291576,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 18,
+      "root": 53,
+      "step": 7,
+      "outcome": 1,
+      "phi": 1.3528710627505323,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 19,
+      "root": 55,
+      "step": 5,
+      "outcome": 3,
+      "phi": 1.4771531071567254,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 20,
+      "root": 50,
+      "step": 3,
+      "outcome": 2,
+      "phi": 1.6020271941478355,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 21,
+      "root": 60,
+      "step": 5,
+      "outcome": 1,
+      "phi": 1.726703829540119,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 22,
+      "root": 57,
+      "step": 5,
+      "outcome": 3,
+      "phi": 1.8503947675024135,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 23,
+      "root": 55,
+      "step": 2,
+      "outcome": 1,
+      "phi": 1.972317994100075,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 24,
+      "root": 48,
+      "step": 5,
+      "outcome": 1,
+      "phi": 2.091702671438858,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 25,
+      "root": 53,
+      "step": 4,
+      "outcome": 3,
+      "phi": 2.2077940111502694,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 26,
+      "root": 55,
+      "step": 7,
+      "outcome": 2,
+      "phi": 2.3198580464066536,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 27,
+      "root": 50,
+      "step": 10,
+      "outcome": 2,
+      "phi": 2.427186272295795,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 28,
+      "root": 57,
+      "step": 3,
+      "outcome": 1,
+      "phi": 2.5291001252170884,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 29,
+      "root": 53,
+      "step": 2,
+      "outcome": 2,
+      "phi": 2.6249552729790997,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 30,
+      "root": 55,
+      "step": 2,
+      "outcome": 2,
+      "phi": 2.714145688475137,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 31,
+      "root": 50,
+      "step": 7,
+      "outcome": 2,
+      "phi": 2.796107481181742,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 32,
+      "root": 50,
+      "step": 7,
+      "outcome": 2,
+      "phi": 2.870322462256136,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 33,
+      "root": 57,
+      "step": 3,
+      "outcome": 2,
+      "phi": 2.936321420692924,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 34,
+      "root": 53,
+      "step": 7,
+      "outcome": 1,
+      "phi": 2.9936870898271435,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 35,
+      "root": 55,
+      "step": 5,
+      "outcome": 1,
+      "phi": 3.042056785428468,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 36,
+      "root": 50,
+      "step": 3,
+      "outcome": 2,
+      "phi": 3.081124698707687,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 37,
+      "root": 60,
+      "step": 5,
+      "outcome": 2,
+      "phi": 3.1106438297383283,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 38,
+      "root": 57,
+      "step": 5,
+      "outcome": 1,
+      "phi": 3.130427549069724,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 39,
+      "root": 55,
+      "step": 2,
+      "outcome": 1,
+      "phi": 3.140350777658485,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 40,
+      "root": 48,
+      "step": 5,
+      "outcome": 2,
+      "phi": 3.140350777658485,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 41,
+      "root": 53,
+      "step": 4,
+      "outcome": 1,
+      "phi": 3.130427549069724,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 42,
+      "root": 55,
+      "step": 7,
+      "outcome": 2,
+      "phi": 3.1106438297383283,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 43,
+      "root": 50,
+      "step": 10,
+      "outcome": 1,
+      "phi": 3.0811246987076872,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 44,
+      "root": 57,
+      "step": 3,
+      "outcome": 1,
+      "phi": 3.0420567854284686,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 45,
+      "root": 53,
+      "step": 2,
+      "outcome": 1,
+      "phi": 2.9936870898271435,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 46,
+      "root": 55,
+      "step": 2,
+      "outcome": 1,
+      "phi": 2.9363214206929245,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 47,
+      "root": 50,
+      "step": 7,
+      "outcome": 2,
+      "phi": 2.8703224622561367,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 48,
+      "root": 50,
+      "step": 7,
+      "outcome": 2,
+      "phi": 2.7961074811817426,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 49,
+      "root": 57,
+      "step": 3,
+      "outcome": 1,
+      "phi": 2.714145688475137,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 50,
+      "root": 53,
+      "step": 7,
+      "outcome": 1,
+      "phi": 2.6249552729790997,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 51,
+      "root": 55,
+      "step": 5,
+      "outcome": 2,
+      "phi": 2.5291001252170893,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 52,
+      "root": 50,
+      "step": 3,
+      "outcome": 2,
+      "phi": 2.427186272295796,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 53,
+      "root": 60,
+      "step": 5,
+      "outcome": 1,
+      "phi": 2.319858046406654,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 54,
+      "root": 57,
+      "step": 5,
+      "outcome": 2,
+      "phi": 2.2077940111502703,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 55,
+      "root": 55,
+      "step": 2,
+      "outcome": 0,
+      "phi": 2.0917026714388576,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 56,
+      "root": 48,
+      "step": 5,
+      "outcome": 3,
+      "phi": 1.9723179941000757,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 57,
+      "root": 53,
+      "step": 4,
+      "outcome": 2,
+      "phi": 1.8503947675024148,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 58,
+      "root": 55,
+      "step": 7,
+      "outcome": 1,
+      "phi": 1.7267038295401185,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 59,
+      "root": 50,
+      "step": 10,
+      "outcome": 2,
+      "phi": 1.602027194147836,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 60,
+      "root": 57,
+      "step": 3,
+      "outcome": 0,
+      "phi": 1.4771531071567254,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 61,
+      "root": 53,
+      "step": 2,
+      "outcome": 1,
+      "phi": 1.3528710627505318,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 62,
+      "root": 55,
+      "step": 2,
+      "outcome": 2,
+      "phi": 1.2299668120291578,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 63,
+      "root": 50,
+      "step": 7,
+      "outcome": 3,
+      "phi": 1.109217395237218,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 64,
+      "root": 50,
+      "step": 7,
+      "outcome": 0,
+      "phi": 0.9913862290654362,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 65,
+      "root": 57,
+      "step": 3,
+      "outcome": 0,
+      "phi": 0.877218280084519,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 66,
+      "root": 53,
+      "step": 7,
+      "outcome": 1,
+      "phi": 0.7674353548266531,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 67,
+      "root": 55,
+      "step": 5,
+      "outcome": 0,
+      "phi": 0.6627315362921912,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 68,
+      "root": 50,
+      "step": 3,
+      "outcome": 1,
+      "phi": 0.5637687957334582,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 69,
+      "root": 60,
+      "step": 5,
+      "outcome": 0,
+      "phi": 0.4711728074593645,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 70,
+      "root": 57,
+      "step": 5,
+      "outcome": 3,
+      "phi": 0.3855289931209632,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 71,
+      "root": 55,
+      "step": 2,
+      "outcome": 0,
+      "phi": 0.3073788204872912,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 72,
+      "root": 48,
+      "step": 5,
+      "outcome": 3,
+      "phi": 0.2372163801118008,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 73,
+      "root": 53,
+      "step": 4,
+      "outcome": 3,
+      "phi": 0.17548526153278662,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 74,
+      "root": 55,
+      "step": 7,
+      "outcome": 0,
+      "phi": 0.1225757487575128,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 75,
+      "root": 50,
+      "step": 10,
+      "outcome": 3,
+      "phi": 0.07882235276105092,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 76,
+      "root": 57,
+      "step": 3,
+      "outcome": 0,
+      "phi": 0.04450169660019931,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 77,
+      "root": 53,
+      "step": 2,
+      "outcome": 0,
+      "phi": 0.0198307665134493,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 78,
+      "root": 55,
+      "step": 2,
+      "outcome": 0,
+      "phi": 0.004965540064123123,
+      "visibility": 1.0,
+      "method": "matrix"
+    },
+    {
+      "index": 79,
+      "root": 50,
+      "step": 7,
+      "outcome": 0,
+      "phi": 0.0,
+      "visibility": 1.0,
+      "method": "matrix"
+    }
+  ]
+}
