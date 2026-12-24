@@ -2,7 +2,15 @@
 
 A playable duet and a reproducible study of how a musical relationship survives mono mixing. Two virtual plucked strings make local choices. A phase control changes the odds of octave doubling while keeping both voices individually balanced.
 
-[Polska instrukcja](START_PL.md) · [Research manuscript](paper/Quanterpoint_2_0.pdf) · [Method and result files](docs/METHOD.md) · [Sources](docs/SOURCES.md)
+[Polska instrukcja](START_PL.md) · [Read the article](paper/ARTICLE.md) · [Download PDF](paper/Quanterpoint_2_0.pdf) · [Method and result files](docs/METHOD.md) · [Sources](docs/SOURCES.md)
+
+## Recovering two-voice coupling from plucked strings
+
+In the [24-second listening example](examples/Quanterpoint_ABC.wav), listen for the two attacks. In the first eight seconds they coincide on every beat. In the last eight seconds they always fall 105 ms apart. Across repeated trials, each player still has a 50% chance of taking the early attack.
+
+![Three settings of the duet illustrated by eight slots each](paper/figures/score.png)
+
+The [research draft](paper/ARTICLE.md) asks how accurately a calibrated estimator can recover that relationship from a mono recording. It includes the mathematical model, comparisons across 280,800 estimates and a test of how echoes can mislead the estimator.
 
 ## Play without installation
 
